@@ -14,4 +14,10 @@ Production pre-migration row counts observed: students 1, users 2, historical at
 
 Migrations 0003 and 0004 applied through the existing authorized Cloudflare D1 console. Post-migration row counts match all five pre-migration counts above. New S6 attendance and workspace tables are empty; the student semester is 6 and migration marker 0004 is present. No historical rows were deleted.
 
-Local release gate passed: 14 academic/attendance/workspace/PWA tests, five bundled Worker API tests and one Express HTTP integration test (20 total), plus TypeScript, ESLint and production build. Cloudflare builds now track s6-v5-upgrade and run the same gate before deploying both Workers.
+Local release gate passed: 15 academic/attendance/workspace/PWA/deployment tests, five bundled Worker API tests and one Express HTTP integration test (21 total), plus TypeScript, ESLint and production build. Cloudflare frontend builds now track s6-v5-upgrade and run the same gate before deploying the web Worker. The existing frontend build token is limited to that Worker; the API was deployed separately through the existing authorized dashboard.
+
+## Live acceptance checks
+
+The tested API bundle was pasted into the existing API Worker editor, copied back through the editor UI, verified byte-for-byte against the bundled test artifact, and deployed as API version 18d6016f. Frontend version 6493e223 serves the S6-only UI. Live checks verified S6 workspace and attendance loading, empty initial attendance, future-entry protection, Friday timetable, calendar/examination dates, SGPA 8.50 for seven A grades, and draft retention across academic-page navigation. Test grades were discarded without saving production data.
+
+At 390 px width, dashboard and syllabus pages have no page overflow. Mobile navigation, syllabus controls and examination details were checked; the viewport was restored. The fresh acceptance tab reported no browser-console errors or active error alerts. No active historical-semester selector or legacy subjects were present. PWA installation assets, cache isolation and offline shell behavior passed automated tests. Detailed module text and subject-wise examination allocations remain source limitations rather than fabricated content.
