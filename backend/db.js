@@ -153,6 +153,15 @@ CREATE TABLE IF NOT EXISTS attendance_entries (
   updated_at TEXT NOT NULL,
   UNIQUE(roll_number, date, timetable_id)
 );
+CREATE TABLE IF NOT EXISTS s6_attendance_entries (
+ roll_number TEXT NOT NULL,
+ date TEXT NOT NULL,
+ slot_id TEXT NOT NULL,
+ status TEXT NOT NULL CHECK(status IN ('present','absent','duty','cancelled')),
+ actual_subject TEXT NOT NULL,
+ updated_at TEXT NOT NULL,
+ PRIMARY KEY(roll_number,date,slot_id)
+);
 `)
 
 function json(name) {
@@ -312,7 +321,7 @@ function seedAttendanceReconstruction() {
 export function resetDemoData() {
   db.exec('PRAGMA foreign_keys = OFF; BEGIN;')
   try {
-    for (const table of ['password_reset_tokens','attendance_entries','class_overrides','extra_classes','requests','attendance','marks','notices','attendance_baselines','timetable_slots','academic_events','subjects','users','students']) {
+    for (const table of ['s6_attendance_entries','password_reset_tokens','attendance_entries','class_overrides','extra_classes','requests','attendance','marks','notices','attendance_baselines','timetable_slots','academic_events','subjects','users','students']) {
       db.exec(`DELETE FROM ${table};`)
     }
     db.exec('COMMIT; PRAGMA foreign_keys = ON;')

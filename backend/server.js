@@ -1,4 +1,7 @@
 import express from 'express'
+import {readFileSync} from 'node:fs'
+import {validateEntry as validateS6Entry} from '../lib/s6-attendance.mjs'
+const s6Data=JSON.parse(readFileSync(new URL('../data/s6.json',import.meta.url),'utf8'))
 import { createHash, randomUUID } from 'node:crypto'
 import { db, resetDemoData } from './db.js'
 import { requireAuth, requireRole, signToken } from './auth.js'
@@ -267,6 +270,24 @@ app.post('/api/auth/reset-password', (req, res) => {
 })
 
 app.use('/api', requireAuth)
+
+// S6 is independent from the S5 ledger; identity is always taken from the JWT.
+app.get('/api/s6/attendance',(req,res)=>{
+ res.set('Cache-Control','no-store')
+ res.json(db.prepare('SELECT date,slot_id AS slotId,status,actual_subject AS actualSubject,updated_at AS updatedAt FROM s6_attendance_entries WHERE roll_number=? ORDER BY date,slot_id').all(req.user.rollNumber))
+})
+app.put('/api/s6/attendance',(req,res)=>{
+ const entry=validateS6Entry(s6Data,req.body)
+ if(!entry)return res.status(400).json({error:'Invalid S6 date, period, subject or status'})
+ if(entry.status==='unrecorded'){
+  db.prepare('DELETE FROM s6_attendance_entries WHERE roll_number=? AND date=? AND slot_id=?').run(req.user.rollNumber,entry.date,entry.slotId)
+  return res.json(entry)
+ }
+ const updatedAt=new Date().toISOString()
+ db.prepare('INSERT INTO s6_attendance_entries(roll_number,date,slot_id,status,actual_subject,updated_at) VALUES(?,?,?,?,?,?) ON CONFLICT(roll_number,date,slot_id) DO UPDATE SET status=excluded.status,actual_subject=excluded.actual_subject,updated_at=excluded.updated_at').run(req.user.rollNumber,entry.date,entry.slotId,entry.status,entry.actualSubject,updatedAt)
+ res.json({...entry,updatedAt})
+})
+
 
 app.post('/api/demo/reset', (_req,res) => {
   resetDemoData()

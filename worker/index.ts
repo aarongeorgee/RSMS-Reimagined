@@ -1,3 +1,5 @@
+import s6Data from '../data/s6.json';
+import {validateEntry as validateS6Entry} from '../lib/s6-attendance.mjs';
 export interface Env {
   DB: D1Database;
   JWT_SECRET: string;
@@ -735,6 +737,22 @@ export default {
         return json({ error: "Invalid or expired token" }, 401);
       }
 
+      if(path==="/api/s6/attendance"&&request.method==="GET"){
+        const rows=await env.DB.prepare("SELECT date,slot_id AS slotId,status,actual_subject AS actualSubject,updated_at AS updatedAt FROM s6_attendance_entries WHERE roll_number=? ORDER BY date,slot_id").bind(currentUser.rollNumber).all();
+        return new Response(JSON.stringify(rows.results),{headers:{"Content-Type":"application/json","Cache-Control":"no-store",...corsHeaders}});
+      }
+      if(path==="/api/s6/attendance"&&request.method==="PUT"){
+        const body=await request.json().catch(()=>null);
+        const entry=validateS6Entry(s6Data,body);
+        if(!entry)return json({error:"Invalid S6 date, period, subject or status"},400);
+        if(entry.status==="unrecorded"){
+          await env.DB.prepare("DELETE FROM s6_attendance_entries WHERE roll_number=? AND date=? AND slot_id=?").bind(currentUser.rollNumber,entry.date,entry.slotId).run();
+          return json(entry);
+        }
+        const updatedAt=new Date().toISOString();
+        await env.DB.prepare("INSERT INTO s6_attendance_entries(roll_number,date,slot_id,status,actual_subject,updated_at) VALUES(?,?,?,?,?,?) ON CONFLICT(roll_number,date,slot_id) DO UPDATE SET status=excluded.status,actual_subject=excluded.actual_subject,updated_at=excluded.updated_at").bind(currentUser.rollNumber,entry.date,entry.slotId,entry.status,entry.actualSubject,updatedAt).run();
+        return json({...entry,updatedAt});
+      }
       if (path === "/api/session" && request.method === "GET") {
         return json({
           email: currentUser.email,

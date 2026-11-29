@@ -1,4 +1,4 @@
-const CACHE = 'rsms-reimagined-v5-s6-calendar-20261129'
+const CACHE = 'rsms-reimagined-v5-s6-attendance-20261129'
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',
