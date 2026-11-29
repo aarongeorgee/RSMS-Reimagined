@@ -20,10 +20,15 @@
     "check": "npm run verify",
     "start:web": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --local --persist-to .wrangler/state --ip 0.0.0.0 --port 8787 --inspector-port 0",
     "start:full": "node scripts/start-full.mjs",
-    "verify:deploy": "npm run verify && npm run build",
+    "verify:deploy": "npm run verify && npm run test:worker && npm run test:api && npm run typecheck && npm run lint && npm run build",
     "deploy:web": "wrangler deploy --config dist/server/wrangler.json",
     "deploy:api": "wrangler deploy --config wrangler.api.jsonc",
-    "deploy:vinext": "vinext-cloudflare deploy --config dist/server/wrangler.json"
+    "deploy:vinext": "vinext-cloudflare deploy --config dist/server/wrangler.json",
+    "test": "node --test scripts/s6-*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "deploy:all": "pnpm run deploy:api && pnpm run deploy:web",
+    "test:worker": "wrangler deploy --config wrangler.api.jsonc --dry-run --outdir .test-worker && node --test scripts/worker-api.test.mjs",
+    "test:api": "node --test scripts/express-api.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

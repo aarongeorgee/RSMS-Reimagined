@@ -58,3 +58,8 @@ dist/
 backend/runtime/*.sqlite
 backend/runtime/*.sqlite-shm
 backend/runtime/*.sqlite-wal
+
+*.tsbuildinfo
+backups/
+
+.test-worker/

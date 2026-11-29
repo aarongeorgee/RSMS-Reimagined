@@ -3,8 +3,8 @@ import "./globals.css";
 import PwaRegister from "@/components/pwa-register";
 
 export const metadata: Metadata = {
-  title: "RSMS Reimagined — Student Portal",
-  description: "A considered student workspace for academics and campus life. Independent demonstration using fictional data.",
+  title: "RSMS Reimagined V5.0 — S6",
+  description: "Semester 6 academic workspace with attendance, assessments, timetable and mini-project planning.",
   other: {
     "codex-preview": "development",
   },

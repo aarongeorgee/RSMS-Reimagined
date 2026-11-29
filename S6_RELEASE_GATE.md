@@ -1,9 +1,11 @@
-# S6 calendar edition — release gate
+# S6 V5.0 release validation
 
-S6 is the default academic workspace. Calendar dates come from supplied November–March RSMS screenshots. 68 numbered academic days; these include exams/events. S5 remains an archive and the legacy API/database are unchanged. S6 attendance counts, hypothetical grades and mini-project notes are browser-local, not server-synced or official. The forecast excludes holidays, exams, ambiguous full-day events and affected afternoons; actual class status may differ. No personal data is committed.
+Active academic data and UI are S6 only. Software Architecture is fixed as the elective. Existing database academic history is retained but has no active UI/API access. Reset routes and local reset scripts are disabled. Startup no longer overwrites existing profiles or credentials.
 
-Pending: authenticated server-side S6 storage and full migration, official detailed syllabus and assessment schedule, full build and browser tests, production deployment. Run `node --test scripts/s6-data.test.mjs`, `pnpm run verify`, `pnpm run build`, smoke-test S6 and S5 on desktop/mobile, then `pnpm run deploy:web` with authorized Cloudflare credentials. Do not reset or deploy the legacy API for this frontend release.
+Validation command: `pnpm verify:deploy`.
 
-## S6 attendance release
+The release tests cover timetable and credits, India date boundaries, holidays/exams/event afternoons, per-period attendance, substitutions/cancellations/duty, forecasts, SGPA, persisted workspaces, stale-write rejection, distinct-student isolation, JWT rejection and login, request ownership, Express HTTP parity, idempotent non-destructive migration, PWA asset presence, offline navigation and API-cache exclusion. TypeScript, ESLint and the production build are required.
 
-S6 daily period entries now use a separate authenticated SQLite/D1 table. Before deploying, run `node --test scripts/s6-data.test.mjs scripts/s6-attendance.test.mjs`, `pnpm run verify`, `pnpm run build`, and verify API account isolation and browser behavior against a staging database. Apply the additive migration `pnpm exec wrangler d1 execute rsms-db --remote --config wrangler.api.jsonc --file=./migrations/0003_s6_attendance.sql`, then `pnpm run deploy:api`, then `pnpm run deploy:web`. Never reset the database. Old browser-local manual totals are not imported automatically because they lack period dates. No official RSMS sync; all entries are self-recorded. ML lab is separate and duty counts as attended by legacy app convention; official rules require confirmation. Other sections still have preview limitations. Full runtime/build tests have not been executed in this session.
+Source limits: detailed module syllabus, per-subject exam allocations and department project review dates are unavailable. The interface labels self-recorded data and personal syllabus progress clearly. No invented institutional results, attendance, fee statements or project review schedules are seeded.
+
+Production pre-migration row counts observed: students 1, users 2, historical attendance entries 86, historical marks 14, requests 6. A D1 Time Travel bookmark was recorded before migration. No destructive operation or database reset is authorized by this release.

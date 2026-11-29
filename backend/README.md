@@ -1,45 +1,7 @@
-# RSMS Express API
+# S6 API
 
-Local backend used by the RSMS Reimagined evaluation project.
+`pnpm api` starts the local Express/SQLite API; production uses the same academic service through `worker/index.ts` on Cloudflare D1. `RSMS_DB_PATH` selects an isolated local database.
 
-## Run
+S6 endpoints are authenticated: `/api/s6/academic`, `/api/s6/attendance` (GET/PUT) and `/api/s6/workspace` (GET/PUT). Workspace PUT requires the last loaded revision; stale writes return 409. Student identity is always taken from the signed JWT. Active academic endpoints never read historical semester tables. Existing profiles and requests retain their authenticated routes. Database resets are disabled.
 
-```sh
-pnpm api:dev
-```
-
-API: `http://localhost:5001`
-
-## Generic demo accounts
-
-Student mode:
-
-```text
-Email: demo@rsms.local
-Password: demo123
-```
-
-Faculty demo mode:
-
-```text
-Email: faculty@rsms.local
-Password: demo123
-```
-
-No real credentials or student identities are stored.
-
-## What the backend demonstrates
-
-- Express routing and JSON middleware
-- local-development CORS
-- JWT authentication and role checks
-- SQLite persistence via Node's `node:sqlite`
-- timetable/calendar queries
-- daily timetable overrides
-- extra-class creation
-- attendance entry CRUD
-- attendance aggregation and eligibility calculations
-- leave-impact projection
-- request CRUD and profile update
-
-The SQLite file is created at `backend/runtime/rsms.sqlite` and is excluded from the final ZIP. Use `pnpm db:reset` to rebuild it from `data/*.json`.
+See the root README for data sources and limitations, and CLOUDFLARE_FINAL_DEPLOY.md for the additive production migration. Never reset or reseed an existing production database.

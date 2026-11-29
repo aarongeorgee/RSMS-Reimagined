@@ -4,18 +4,21 @@ import { useEffect } from 'react'
 
 export default function PwaRegister() {
   useEffect(() => {
-    const promptHandler=(event:any)=>{
+    type PromptEvent=Event & {prompt:()=>Promise<void>;userChoice:Promise<{outcome:string}>};
+    type InstallWindow=Window & {__rsmsInstallPrompt?:PromptEvent|null};
+    const promptHandler=(event:Event)=>{
       event.preventDefault()
-      ;(window as any).__rsmsInstallPrompt=event
+      ;(window as InstallWindow).__rsmsInstallPrompt=event as PromptEvent
       window.dispatchEvent(new Event('rsms-install-ready'))
     }
     const installedHandler=()=>{
-      ;(window as any).__rsmsInstallPrompt=null
+      ;(window as InstallWindow).__rsmsInstallPrompt=null
       window.dispatchEvent(new Event('rsms-install-ready'))
     }
     window.addEventListener('beforeinstallprompt',promptHandler)
     window.addEventListener('appinstalled',installedHandler)
 
+    let loadHandler:(()=>void)|undefined;
     if ('serviceWorker' in navigator) {
       const register=async()=>{
         try {
@@ -24,10 +27,11 @@ export default function PwaRegister() {
         } catch {}
       }
       if(document.readyState==='complete') register()
-      else window.addEventListener('load',register,{once:true})
+      else {loadHandler=register;window.addEventListener('load',register,{once:true})}
     }
 
     return()=>{
+      if(loadHandler)window.removeEventListener("load",loadHandler)
       window.removeEventListener('beforeinstallprompt',promptHandler)
       window.removeEventListener('appinstalled',installedHandler)
     }
