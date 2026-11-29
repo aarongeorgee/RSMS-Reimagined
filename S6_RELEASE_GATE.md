@@ -1,7 +1,5 @@
-# S6 preview — release gate
+# S6 calendar edition — release gate
 
-Source: supplied S6 CS A timetable (November 2026) and official RSET 2023 curriculum. Elective: Software Architecture. The preview adds semester-isolated read-only course/timetable views and temporary attendance/SGPA calculators. It does not modify the S5 API or database. No personal records added.
+S6 is the default academic workspace. Calendar dates come from supplied November–March RSMS screenshots. 68 numbered academic days; these include exams/events. S5 remains an archive and the legacy API/database are unchanged. S6 attendance counts, hypothetical grades and mini-project notes are browser-local, not server-synced or official. The forecast excludes holidays, exams, ambiguous full-day events and affected afternoons; actual class status may differ. No personal data is committed.
 
-Pending: verified module-wise syllabus, academic calendar, assessment dates, account-scoped S6 persistence, backend attendance forecasting, real marks, project workspace and full production/browser tests. Do not represent calculators as official results. Existing shared services and profile still use legacy demo data.
-
-Before deployment: run `node --test scripts/s6-data.test.mjs`, `pnpm run verify`, `pnpm run build`, browser smoke-test S6 and S5 on mobile and desktop. For a verified frontend-only release use the configured Cloudflare deployment command `pnpm run deploy:web` with authorized credentials; do not deploy or reset the API database for this preview.
+Pending: authenticated server-side S6 storage and full migration, official detailed syllabus and assessment schedule, full build and browser tests, production deployment. Run `node --test scripts/s6-data.test.mjs`, `pnpm run verify`, `pnpm run build`, smoke-test S6 and S5 on desktop/mobile, then `pnpm run deploy:web` with authorized Cloudflare credentials. Do not reset or deploy the legacy API for this frontend release.

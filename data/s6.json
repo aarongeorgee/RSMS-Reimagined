@@ -436,5 +436,230 @@
       "room": "MB, LH 33",
       "kind": "Class"
     }
-  ]
+  ],
+  "calendar": {
+    "start": "2026-11-30",
+    "end": "2027-03-09",
+    "academicDays": 68,
+    "source": "User-supplied RSMS calendar screenshots November 2026–March 2027",
+    "events": [
+      {
+        "start": "2026-11-30",
+        "end": "2026-11-30",
+        "title": "S6 classes commence",
+        "type": "start",
+        "regular": "normal"
+      },
+      {
+        "start": "2026-12-14",
+        "end": "2026-12-14",
+        "title": "Student course registration",
+        "type": "deadline",
+        "regular": "normal"
+      },
+      {
+        "start": "2026-12-16",
+        "end": "2026-12-16",
+        "title": "Christmas celebrations (14:00–16:30)",
+        "type": "event",
+        "regular": "afternoon"
+      },
+      {
+        "start": "2026-12-24",
+        "end": "2027-01-03",
+        "title": "Christmas holidays (including Christmas)",
+        "type": "holiday",
+        "regular": "none"
+      },
+      {
+        "start": "2027-01-07",
+        "end": "2027-01-07",
+        "title": "Founders Day & College Day (Dreamz)",
+        "type": "event",
+        "regular": "uncertain"
+      },
+      {
+        "start": "2027-01-18",
+        "end": "2027-01-23",
+        "title": "Internal Examination 1",
+        "type": "exam",
+        "regular": "none"
+      },
+      {
+        "start": "2027-01-26",
+        "end": "2027-01-26",
+        "title": "Republic Day",
+        "type": "holiday",
+        "regular": "none"
+      },
+      {
+        "start": "2027-01-29",
+        "end": "2027-01-29",
+        "title": "Mid-semester feedback to be completed",
+        "type": "deadline",
+        "regular": "normal"
+      },
+      {
+        "start": "2027-01-30",
+        "end": "2027-01-30",
+        "title": "Sports Day",
+        "type": "event",
+        "regular": "uncertain"
+      },
+      {
+        "start": "2027-02-20",
+        "end": "2027-02-20",
+        "title": "Minor/Honour Internal Examination & Open House",
+        "type": "event",
+        "regular": "uncertain"
+      },
+      {
+        "start": "2027-02-25",
+        "end": "2027-02-26",
+        "title": "Bharatham (afternoon)",
+        "type": "event",
+        "regular": "afternoon"
+      },
+      {
+        "start": "2027-02-27",
+        "end": "2027-02-27",
+        "title": "Bharatham",
+        "type": "event",
+        "regular": "uncertain"
+      },
+      {
+        "start": "2027-03-03",
+        "end": "2027-03-03",
+        "title": "Final feedback to be completed",
+        "type": "deadline",
+        "regular": "normal"
+      },
+      {
+        "start": "2027-03-04",
+        "end": "2027-03-04",
+        "title": "Semester ends for S8 (not S6)",
+        "type": "other",
+        "regular": "normal"
+      },
+      {
+        "start": "2027-03-05",
+        "end": "2027-03-05",
+        "title": "Farewell Day",
+        "type": "event",
+        "regular": "uncertain"
+      },
+      {
+        "start": "2027-03-09",
+        "end": "2027-03-09",
+        "title": "Semester ends for S2/S4/S6",
+        "type": "end",
+        "regular": "normal"
+      },
+      {
+        "start": "2027-03-10",
+        "end": "2027-03-10",
+        "title": "Eid al-Fitr",
+        "type": "holiday",
+        "regular": "none"
+      },
+      {
+        "start": "2027-03-25",
+        "end": "2027-03-25",
+        "title": "Maundy Thursday",
+        "type": "holiday",
+        "regular": "none"
+      },
+      {
+        "start": "2027-03-26",
+        "end": "2027-03-26",
+        "title": "Good Friday",
+        "type": "holiday",
+        "regular": "none"
+      },
+      {
+        "start": "2027-03-27",
+        "end": "2027-03-27",
+        "title": "Holy Saturday",
+        "type": "holiday",
+        "regular": "none"
+      },
+      {
+        "start": "2027-03-28",
+        "end": "2027-03-28",
+        "title": "Easter",
+        "type": "holiday",
+        "regular": "none"
+      }
+    ],
+    "numberedDays": [
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08",
+      "2027-01-11",
+      "2027-01-12",
+      "2027-01-13",
+      "2027-01-14",
+      "2027-01-15",
+      "2027-01-18",
+      "2027-01-19",
+      "2027-01-20",
+      "2027-01-21",
+      "2027-01-22",
+      "2027-01-23",
+      "2027-01-25",
+      "2027-01-27",
+      "2027-01-28",
+      "2027-01-29",
+      "2027-01-30",
+      "2027-02-01",
+      "2027-02-02",
+      "2027-02-03",
+      "2027-02-04",
+      "2027-02-05",
+      "2027-02-08",
+      "2027-02-09",
+      "2027-02-10",
+      "2027-02-11",
+      "2027-02-12",
+      "2027-02-15",
+      "2027-02-16",
+      "2027-02-17",
+      "2027-02-18",
+      "2027-02-19",
+      "2027-02-20",
+      "2027-02-22",
+      "2027-02-23",
+      "2027-02-24",
+      "2027-02-25",
+      "2027-02-26",
+      "2027-02-27",
+      "2027-03-01",
+      "2027-03-02",
+      "2027-03-03",
+      "2027-03-04",
+      "2027-03-05",
+      "2027-03-08",
+      "2027-03-09"
+    ]
+  }
 }
