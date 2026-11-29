@@ -1,0 +1,13 @@
+import type {S6Entry} from './s6-attendance.mjs';
+export type AcademicEvent={id:string;startDate:string;endDate:string;title:string;type:string;noClasses:boolean;regular:string};
+export type ScheduleItem={id:string;date?:string;extraId:null;day:string;period:number;scheduledSubjectCode:string;scheduledSubject:string;actualSubjectCode:string;actualSubject:string;startTime:string;endTime:string;room:string;kind:string;trackAttendance:boolean;overrideId:null;overrideStatus:string|null;overrideReason:string;attendanceEntryId:string|null;attendanceStatus:string|null};
+export type Schedule={date:string;events:AcademicEvent[];noClasses:boolean;items:ScheduleItem[];suppressedItems:ScheduleItem[]};
+export type SummarySubject={code:string;shortName:string;name:string;officialCourseCode:string;attended:number;total:number;percentage:number;internalEligible:boolean;eseEligible:boolean;safeLeaves80:number;safeLeaves75:number;neededFor80:number;neededFor75:number};
+export type Summary={subjects:SummarySubject[];attended:number;total:number;overallPercentage:number|null;alerts:{severity:string;message:string}[]};
+export type HistoryRow=S6Entry&{id:string;startTime?:string;scheduledSubjectCode:string;scheduledSubject:string;actualSubjectCode:string;actualSubject:string;shortName:string};
+export type Forecast={subject:SummarySubject;current:{attended:number;total:number;percentage:number};remainingClasses:number;maximum:{percentage:number};planned:{absences:number;percentage:number;internalEligible:boolean;eseEligible:boolean};target90:{needed:number;reachable:boolean;reachDate?:string|null};through:string;futureClasses:{id:string;slotId:string;date:string;startTime:string}[];milestones:{label:string;percentage:number}[]};
+export function academicEvents(data:unknown):AcademicEvent[];
+export function scheduleView(data:unknown,entries:S6Entry[],date:string,planned?:boolean):Schedule;
+export function summaryView(data:unknown,entries:S6Entry[]):Summary;
+export function historyView(data:unknown,entries:S6Entry[]):HistoryRow[];
+export function forecastView(data:unknown,entries:S6Entry[],code:string,today:string,through:string,absences:number):Forecast;
