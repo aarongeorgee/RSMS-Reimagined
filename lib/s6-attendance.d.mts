@@ -1,0 +1,13 @@
+export type S6Status='present'|'absent'|'duty'|'cancelled';
+export type S6Entry={date:string;slotId:string;status:S6Status;actualSubject:string;updatedAt?:string};
+type Slot={id:string;dayIndex:number;subject:string;label:string;start:string;end:string;room:string;kind:string;period:number;day:string};
+type Data={calendar:{start:string;end:string;events:{start:string;end:string;regular:string}[]};slots:Slot[];courses:{id:string;name:string}[]};
+export const statuses:S6Status[];
+export function istDate(now?:Date):string;
+export function trackingSlots(data:Data,date:string):Slot[];
+export function subjectFor(slot:Slot):string;
+export function catalog(data:Data):{id:string;name:string}[];
+export function validateEntry(data:Data,body:unknown,today?:string):{date:string;slotId:string;status:S6Status|'unrecorded';actualSubject:string}|null;
+export function summarize(data:Data,entries:S6Entry[]):{id:string;name:string;present:number;duty:number;absent:number;cancelled:number;held:number;attended:number;percentage:number|null}[];
+export function futurePeriods(data:Data,subject:string,from:string,to:string):{date:string;slotId:string}[];
+export function forecast(attended:number,held:number,remaining:number,miss:number,target:number):{projected:number|null;maximum:number|null;allowed:number|null}|null;

@@ -2,7 +2,7 @@
   "id": "/",
   "name": "RSMS Reimagined",
   "short_name": "RSMS",
-  "description": "Responsive student portal for timetable, attendance, academic calendar and coursework demo flows.",
+  "description": "Semester 6 student workspace for attendance, timetable, assessments and mini projects.",
   "start_url": "/#Overview",
   "scope": "/",
   "display": "standalone",

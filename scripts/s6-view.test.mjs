@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {scheduleView,summaryView,historyView,forecastView} from '../lib/s6-view.mjs';
+const data=JSON.parse(readFileSync('data/s6.json','utf8'));
+test('original visual model uses the S6 ledger without seeding attendance',()=>{const s=summaryView(data,[]);assert.equal(s.total,0);assert.equal(s.overallPercentage,null);assert.ok(s.subjects.some(c=>c.code==='SA'));assert.ok(!s.subjects.some(c=>c.code==='WP'));assert.equal(scheduleView(data,[],'2026-12-25').items.length,0);assert.equal(scheduleView(data,[],'2027-01-18').items.length,0);assert.equal(scheduleView(data,[],'2026-11-30').items.length,6)});
+test('original history and summary reflect corrections and actual substitutions',()=>{const entries=[{date:'2026-11-30',slotId:'S6-1-1',status:'present',actualSubject:'SA'}];const s=summaryView(data,entries);assert.equal(s.subjects.find(c=>c.code==='SA').attended,1);const h=historyView(data,entries)[0];assert.equal(h.scheduledSubjectCode,'ML');assert.equal(h.actualSubjectCode,'SA');const period=scheduleView(data,entries,'2026-11-30').items[0];assert.equal(period.actualSubject,'Software Architecture');assert.equal(period.attendanceStatus,'present')});
+test('original forecast model stays bounded by the S6 calendar',()=>{const f=forecastView(data,[],'SA','2026-11-29','2027-03-09',0);assert.ok(f.remainingClasses>0);assert.equal(f.maximum.percentage,100);assert.ok(f.futureClasses.every(c=>c.date>='2026-11-30'&&c.date<='2027-03-09'));assert.throws(()=>forecastView(data,[],'SA','2026-11-29','2027-03-09',10000))});
