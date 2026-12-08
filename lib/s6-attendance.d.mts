@@ -5,6 +5,7 @@ type Data={calendar:{start:string;end:string;events:{start:string;end:string;reg
 export const statuses:S6Status[];
 export function istDate(now?:Date):string;
 export function trackingSlots(data:Data,date:string):Slot[];
+export function attendanceSubject(subject:string):string;
 export function subjectFor(slot:Slot):string;
 export function catalog(data:Data):{id:string;name:string}[];
 export function validateEntry(data:Data,body:unknown,today?:string):{date:string;slotId:string;status:S6Status|'unrecorded';actualSubject:string}|null;
