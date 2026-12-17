@@ -1,4 +1,4 @@
-const CACHE = 'rsms-reimagined-v4-2-premium-icon-20260924'
+const CACHE = 'rsms-reimagined-v5-s6-workspace-20261129'
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -22,7 +22,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key.startsWith("rsms-reimagined-") && key !== CACHE).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   )
 })
@@ -32,7 +32,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return
 
   const url = new URL(request.url)
-  if (url.pathname.startsWith('/api/') || url.port === '5001') return
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/') || request.headers.has('Authorization')) return
 
   // Network-first prevents an older installed/local PWA cache from hiding new UI builds.
   event.respondWith(
@@ -40,7 +40,7 @@ self.addEventListener('fetch', event => {
       .then(response => {
         if (response.ok && url.origin === self.location.origin) {
           const copy = response.clone()
-          caches.open(CACHE).then(cache => cache.put(request.mode === 'navigate' ? '/' : request, copy))
+          event.waitUntil(caches.open(CACHE).then(cache => cache.put(request.mode === 'navigate' ? '/' : request, copy)))
         }
         return response
       })

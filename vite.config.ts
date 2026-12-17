@@ -49,8 +49,8 @@ export default defineConfig(async () => {
 
   return {
     server: {
-      host: "0.0.0.0",
-      ...(managedLinux ? { allowedHosts: ["terminal.local"] } : { allowedHosts: true }),
+      host: process.env.RSMS_DEV_HOST || "0.0.0.0",
+      ...(managedLinux ? { allowedHosts: ["terminal.local"] } : { allowedHosts: true as const }),
       ...(isCodexSeatbeltSandbox ? { watch: { useFsEvents: false, usePolling: true } } : {}),
     },
     plugins: [

@@ -6,7 +6,9 @@ const api = spawn(npm, ['run', 'api:dev'], { stdio: 'inherit' })
 const web = spawn(npm, ['run', 'dev'], { stdio: 'inherit' })
 
 const addresses = []
-for (const rows of Object.values(networkInterfaces())) {
+let interfaces = {};
+try { interfaces=networkInterfaces(); } catch { /* Some remote development hosts hide interface metadata. */ }
+for (const rows of Object.values(interfaces)) {
   for (const row of rows || []) {
     if (row.family === 'IPv4' && !row.internal) addresses.push(row.address)
   }

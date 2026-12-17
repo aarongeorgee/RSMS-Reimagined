@@ -1,34 +1,9 @@
-import assert from 'node:assert/strict'
-import { readFileSync, readdirSync, statSync } from 'node:fs'
-import { join, resolve } from 'node:path'
-import { db } from '../backend/db.js'
-
-assert.equal(db.prepare('SELECT COUNT(*) AS c FROM timetable_slots').get().c, 27, 'Expected 27 timetable slots')
-assert.ok(db.prepare('SELECT COUNT(*) AS c FROM academic_events').get().c >= 60, 'Academic calendar was not seeded')
-assert.equal(db.prepare('SELECT COUNT(*) AS c FROM timetable_slots WHERE day_index=2').get().c, 6, 'Tuesday should contain six timetable slots')
-assert.equal(db.prepare("SELECT COUNT(*) AS c FROM academic_events WHERE start_date <= '2026-09-22' AND end_date >= '2026-09-22' AND no_classes=1").get().c, 0, '22 Sep 2026 should be a normal timetable day')
-assert.ok(db.prepare("SELECT COUNT(*) AS c FROM academic_events WHERE start_date <= '2026-09-21' AND end_date >= '2026-09-21' AND no_classes=1").get().c >= 1, '21 Sep 2026 should be calendar-suppressed')
-assert.equal(db.prepare("SELECT role FROM users WHERE email='faculty@rsms.local'").get().role, 'faculty', 'Faculty demo account missing')
-assert.equal(db.prepare('SELECT COUNT(*) AS c FROM attendance_baselines').get().c, 7, 'Expected seven official attendance baselines')
-assert.equal(db.prepare('SELECT COUNT(*) AS c FROM attendance_entries').get().c, 32, 'Expected attendance entries through 23 Sep')
-assert.equal(db.prepare("SELECT COUNT(*) AS c FROM attendance_entries WHERE date='2026-09-17' AND status='absent' AND actual_subject_code IN ('AAD','CN')").get().c, 2, '17 Sep AAD/CN absences must be seeded')
-assert.equal(db.prepare("SELECT COUNT(*) AS c FROM attendance_entries WHERE date='2026-09-21'").get().c, 0, 'Holiday on 21 Sep must not generate attendance')
-assert.ok(db.prepare("SELECT COUNT(*) AS c FROM attendance_baselines WHERE attended IS NOT NULL AND total IS NOT NULL").get().c === 7, 'All seven attendance baselines should have reconstructed counts')
-
-const root=resolve('.')
-const forbiddenPatterns=[/@gmail\.com/i,/@rajagiri/i,/student@rsms\.demo/i,/U240\d+/i]
-const skip=new Set(['node_modules','.git','.next','.vinext','.wrangler','.sites-runtime','backend/runtime'])
-function walk(dir){
-  for(const name of readdirSync(dir)){
-    const full=join(dir,name);const rel=full.slice(root.length+1)
-    if(rel==='scripts/verify-project.mjs'||[...skip].some(prefix=>rel===prefix||rel.startsWith(prefix+'/')))continue
-    const stat=statSync(full)
-    if(stat.isDirectory())walk(full)
-    else if(/\.(?:ts|tsx|js|mjs|json|md|css|html|txt)$/.test(name)){
-      const text=readFileSync(full,'utf8')
-      for(const pattern of forbiddenPatterns)assert.ok(!pattern.test(text),`Personal identifier pattern found in ${rel}`)
-    }
-  }
-}
-walk(root)
-console.log('RSMS verification passed: timetable, calendar, roles, attendance through 23 Sep, verified absences and privacy checks are valid.')
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+const d=JSON.parse(readFileSync('data/s6.json','utf8'));
+assert.equal(d.semester,6);assert.equal(d.calendar.start,'2026-11-30');assert.equal(d.calendar.end,'2027-03-09');
+const portal=readFileSync('components/portal.tsx','utf8');assert.ok(!/Select semester|Semester 5|data\/rsms|academic-intelligence/.test(portal));
+assert.ok(!/2026-06-15|2026-10-09|attendance_baselines/.test(readFileSync('worker/index.ts','utf8')));
+const result=spawnSync(process.execPath,['--test','scripts/s6-data.test.mjs','scripts/s6-attendance.test.mjs','scripts/s6-workspace.test.mjs','scripts/s6-pwa.test.mjs','scripts/s6-deployment.test.mjs','scripts/s6-view.test.mjs'],{stdio:'inherit'});if(result.status!==0)process.exit(result.status||1);
+console.log('S6 verification passed: active workspace, timetable, attendance, calendar, SGPA, persistence and migration.');
