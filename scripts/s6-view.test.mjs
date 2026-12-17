@@ -13,3 +13,18 @@ test('original UI combines old lab records and new ML periods into one course',(
  assert.equal(scheduleView(data,entries,'2026-12-01').items.find(s=>s.id==='S6-2-4').actualSubjectCode,'ML');assert.equal(historyView(data,entries)[0].actualSubjectCode,'ML');
  assert.equal(forecastView(data,entries,'ML','2026-11-29','2026-12-04',0).remainingClasses,7);
 });
+
+test('January 7 is a regular teaching day despite the Founders Day event',()=>{
+ const date='2027-01-07';
+ const schedule=scheduleView(data,[],date,true);
+ assert.equal(schedule.noClasses,false);
+ assert.equal(schedule.events.find(e=>e.title.includes('Founders Day')).noClasses,false);
+ assert.deepEqual(schedule.items.map(s=>s.scheduledSubjectCode),['LP','SA','UHV','ML','SIC']);
+ assert.ok(schedule.items.every(s=>s.trackAttendance));
+ for(const code of ['LP','SA','UHV','ML','SIC']){
+  const f=forecastView(data,[],code,'2027-01-06',date,0);
+  assert.equal(f.remainingClasses,1);
+  assert.equal(f.futureClasses[0].date,date);
+ }
+ assert.equal(scheduleView(data,[],'2027-01-26',true).noClasses,true);
+});
