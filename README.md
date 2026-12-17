@@ -5,7 +5,8 @@ A premium S6 CS A workspace with the Software Architecture elective. Classes run
 ## Academic workspace
 
 - Calendar-aware dashboard and the supplied November 2026 timetable.
-- Authenticated daily period attendance, substitutions, duty, cancellations, subject summaries, history and forecasts. No attendance is assumed present. ML theory and lab have independent attendance; ML’s five credits include its lab.
+- Authenticated daily period attendance, substitutions, duty, cancellations, subject summaries, history and forecasts. No attendance is assumed present. ML theory and lab are combined into one attendance total; ML’s five credits include its lab.
+- Attendance planning counts only confirmed, upcoming, unrecorded periods (including today before the period starts). Leave projections assume all other upcoming periods through the chosen date are attended. Started but unrecorded scheduled periods are flagged, never assumed present. Forecasts refresh with the current ledger and display unavailable percentages when no denominator exists.
 - Server-saved self-recorded assessments, credit-weighted SGPA planning, syllabus progress, project notes and milestones. Updates use optimistic revisions to prevent overwriting another device’s edits.
 - Eight S6 courses; Software Architecture is the only elective. Seven credit-bearing courses total 22 credits. UHV is pass/fail and excluded from SGPA.
 - Academic calendar through April, including Internal 1, ESE registration, theory start and practical completion dates. No subject-wise examination times or hall tickets are fabricated.

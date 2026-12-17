@@ -5,9 +5,15 @@ export type Schedule={date:string;events:AcademicEvent[];noClasses:boolean;items
 export type SummarySubject={code:string;shortName:string;name:string;officialCourseCode:string;attended:number;total:number;percentage:number;internalEligible:boolean;eseEligible:boolean;safeLeaves80:number;safeLeaves75:number;neededFor80:number;neededFor75:number};
 export type Summary={subjects:SummarySubject[];attended:number;total:number;overallPercentage:number|null;alerts:{severity:string;message:string}[]};
 export type HistoryRow=S6Entry&{id:string;startTime?:string;scheduledSubjectCode:string;scheduledSubject:string;actualSubjectCode:string;actualSubject:string;shortName:string};
-export type Forecast={subject:SummarySubject;current:{attended:number;total:number;percentage:number};remainingClasses:number;maximum:{percentage:number};planned:{absences:number;percentage:number;internalEligible:boolean;eseEligible:boolean};target90:{needed:number;reachable:boolean;reachDate?:string|null};through:string;futureClasses:{id:string;slotId:string;date:string;startTime:string}[];milestones:{label:string;percentage:number}[]};
+export type Forecast={subject:SummarySubject;current:{attended:number;total:number;percentage:number|null};remainingClasses:number;maximum:{percentage:number|null};planned:{absences:number;percentage:number|null;internalEligible:boolean;eseEligible:boolean};target90:{needed:number;reachable:boolean;reachDate?:string|null};through:string;futureClasses:{id:string;slotId:string;date:string;startTime:string}[];milestones:{label:string;percentage:number|null}[]};
 export function academicEvents(data:unknown):AcademicEvent[];
 export function scheduleView(data:unknown,entries:S6Entry[],date:string,planned?:boolean):Schedule;
 export function summaryView(data:unknown,entries:S6Entry[]):Summary;
 export function historyView(data:unknown,entries:S6Entry[]):HistoryRow[];
-export function forecastView(data:unknown,entries:S6Entry[],code:string,today:string,through:string,absences:number):Forecast;
+export function forecastView(data:unknown,entries:S6Entry[],code:string,today:string,through:string,absences:number,time?:string):Forecast;
+export function attendanceKey(date:string,slotId:string):string;
+export function planningScheduleView(data:unknown,entries:S6Entry[],date:string,today:string,time?:string):Schedule;
+export function attendanceCoverage(data:unknown,entries:S6Entry[],today:string,time?:string):{unrecorded:number;subjects:{code:string;unrecorded:number}[]};
+export type Projection={percentage:number|null;internalEligible:boolean;eseEligible:boolean};
+export function projectionView(attended:number,held:number,remaining:number,miss:number):Projection;
+export function leavePlanView(data:unknown,entries:S6Entry[],today:string,time:string,date:string,selectedIds:string[]):{projections:({code:string;shortName:string;absences:number;remaining:number}&Projection)[]};
